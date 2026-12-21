@@ -41,3 +41,7 @@ Three fresh read-only Unity sessions loaded the skill. A fourth arithmetic promp
 ## Installer 1.1.5 with skill 1.1.4
 
 The 97 installed files and manifest remain unchanged. Routing tests exercise a fresh install, older rules with and without the local reader preference, UTF-8 BOM, LF and CRLF, backup integrity, repeated enable, custom rule protection and override refusal. Machine-specific helpers and private preferences are excluded. Usage varies by host, cache and task.
+
+## Version 1.2.1
+
+Local tests covered 100 packaged skill files, scoped project memory, stale source detection, selective asset reads and routing. Three paired continuation tasks retained 15 selected handoff facts. Generated code passed 27 checkpoint and 19 health assertions under Mono after Unity 2022.3 Roslyn compilation. The static review identified three seeded pause and UI defects. Cache reuse and tool selection varied. No device performance or universal token savings are claimed. Project memory is stored separately from the skill installation.

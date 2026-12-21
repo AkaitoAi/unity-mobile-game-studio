@@ -1,8 +1,6 @@
-# Unity Mobile Game Studio 1.1.4
+# Unity Mobile Game Studio 1.2.1
 
-**Installer 1.1.5 with skill 1.1.4**
-
-For installed v1.1.4 skip installation and upgrade. From this release run `python install.py --verify`, then the optional routing commands below. The installer reports both versions. Earlier routing can still be valid with `direct_reads: false`. Enabling routing adds the missing read order with backup. Review the base rule and the additional section below. Existing personal topic guides and shell configuration stay local.
+For existing stock installations through 1.2.0 use `python install.py --compare`, review changes, then run `python install.py --upgrade` and `python install.py --verify`. The installer reports both versions. Earlier routing can still be valid with `direct_reads: false`. Enabling routing adds the missing read order with backup. Review the base rule and the additional section below. Existing personal topic guides and shell configuration stay local.
 
 ```markdown
 ## Unity local read order
@@ -22,7 +20,7 @@ The first command checks the package and prints its destination. The second stag
 
 Manual install is also supported. Copy only the entire unity-mobile-game-studio folder into the appropriate skills directory, then verify with the same parent. Do not copy the samples into a game's Assets folder. File digests detect accidental changes. They do not authenticate an untrusted download.
 
-For a stock 1.0.0, 1.1.0, 1.1.1, 1.1.2 or 1.1.3 upgrade run python install.py --compare first. Review changed paths. With explicit upgrade authorization run python install.py --upgrade and then python install.py --verify. This requires a writable skill-backups directory beside the skills parent on the same volume. The installer preserves the exact original folder there, checks the previous manifest and refuses any drift. If interruption occurs inspect the reported installation and backup folder before any retry. To roll back, preserve the current copy externally before restoring the original folder to its prior location with user authorization. Verify with the old distribution. No rotation or automatic deletion.
+For a stock 1.0.0, 1.1.0, 1.1.1, 1.1.2, 1.1.3, 1.1.4 or 1.2.0 upgrade run python install.py --compare first. Review changed paths. With explicit upgrade authorization run python install.py --upgrade and then python install.py --verify. This requires a writable skill-backups directory beside the skills parent on the same volume. The installer preserves the exact original folder there, checks the previous manifest and refuses any drift. If interruption occurs inspect the reported installation and backup folder before any retry. To roll back, preserve the current copy externally before restoring the original folder to its prior location with user authorization. Verify with the old distribution. No rotation or automatic deletion.
 
 For custom versions first verify the incoming package in an isolated location. Compare CHANGELOG and local modifications. Preserve any existing installation in a verified external backup. Only after approval move the old folder outside discovery and install into the now vacant location. Reapply compatible local preferences separately. Run the checks in Validation-Report.md and verify a fresh session. For rollback preserve the failed installation separately, then restore the exact prior directory and verify using its own manifest. The installer refuses direct overwrites. If interrupted, retain the partial folder for inspection.
 

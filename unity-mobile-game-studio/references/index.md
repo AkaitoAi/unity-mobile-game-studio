@@ -37,3 +37,5 @@ The examples are adaptation sources outside a Unity project. Never import their 
 - [Delivery audit](coverage.md) only when tracing the approved scope.
 
 - [Global Unity routing](global-routing.md) is the optional installer-managed instruction block for Codex.
+
+- [Project memory](project-memory.md) for decisions, scoped resume, invalidation and handoff.

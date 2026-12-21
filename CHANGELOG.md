@@ -1,3 +1,11 @@
+# 1.2.1
+
+Resume can return bounded current gameplay evidence alongside topic memory. Explicit asset selection, script GUIDs, stale warnings and direct-inspection markers reduce redundant reads. The existing memory format, original resume and inventory modes remain supported.
+
+# 1.2.0 (local)
+
+Topic-based Unity project memory with selective resume, source fingerprints, branch checks, concise decision records and opt-in per-project file creation through save. Existing local routing remains compatible.
+
 # 1.1.5 installer · 1.1.4 skill
 
 Optional routing now prioritizes direct local reads, combines discovery with relevant evidence, and keeps PowerShell available for builds, tests and fallback. Re-enabling routing migrates standard earlier rules with a backup. The skill manifest is unchanged.

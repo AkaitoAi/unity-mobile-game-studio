@@ -1,7 +1,7 @@
 import argparse,hashlib,json,os,sys,tempfile
 from pathlib import Path
 
-INSTALLER_VERSION="1.1.5"
+INSTALLER_VERSION="1.2.1"
 READ_ORDER="""## Unity local read order
 
 The PowerShell example above is fallback only. For Unity activation the first tool must be local desktop_commander.read_file with the supplied absolute SKILL.md path or known global path when available. Do not call shell for these local reads or discovery when local Desktop Commander works. Keep shell for builds, tests, searches and other work needing it. If app runtime provisioning fails, do not retry that runtime for file reads.
@@ -140,7 +140,7 @@ def main():
         prior=json.loads((BASE/"previous-1.0.0.json").read_text(encoding="utf8"))["files"]
         before=hashes(target)
         previous="1.0.0"
-        for version in ("1.1.0","1.1.1","1.1.2","1.1.3"):
+        for version in ("1.1.0","1.1.1","1.1.2","1.1.3","1.1.4","1.2.0"):
             recent=BASE/f"previous-{version}.json"
             if recent.exists() and before==json.loads(recent.read_text(encoding="utf8"))["files"]:
                 prior=before
@@ -149,7 +149,7 @@ def main():
         report.update(status="compared",installed=previous if before==prior else pkg["version"] if before==records else "custom or unknown",added=sorted(records.keys()-before.keys()),removed=sorted(before.keys()-records.keys()),changed=sorted(k for k in records.keys() & before.keys() if records[k]!=before[k]))
         if a.upgrade:
             if before!=prior:
-                raise ValueError("Only a verified clean 1.0.0, 1.1.0, 1.1.1, 1.1.2 or 1.1.3 installation can be upgraded")
+                raise ValueError("Only a verified clean 1.0.0, 1.1.0, 1.1.1, 1.1.2, 1.1.3, 1.1.4 or 1.2.0 installation can be upgraded")
             vault=parent.parent/"skill-backups"
             if linked(vault) or vault.resolve()==parent:
                 raise ValueError("Unsafe backup root")

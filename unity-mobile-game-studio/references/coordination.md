@@ -6,7 +6,7 @@ For local Inspector work use one owner and one focused verification. For a cross
 
 ## Knowledge maintenance
 
-Keep project facts in the project. On resume read the objective, approvals, pending items and last verification. Compare revision, branch, modified objects and Editor state with the current project. Reconcile new instructions without dropping outstanding work. Do not re-run successful irreversible operations. If a solution fails, record the actual error, invalidate the failed assumption and test the next distinct hypothesis. Continue independent work during blockers.
+Use [project memory](project-memory.md) for durable facts and compact handoffs. On resume read the objective, approvals, pending items and last verification. Compare revision, branch, modified objects and Editor state with the current project. Reconcile new instructions without dropping outstanding work. Do not re-run successful irreversible operations. If a solution fails, record the actual error, invalidate the failed assumption and test the next distinct hypothesis. Continue independent work during blockers.
 
 Use project source and installed plugin signatures for local facts. Check official version-matched docs for uncertain APIs, platform policy or deprecations. Verify namespace, assembly, parameters, thread restrictions and lifetime. For design references note a URL or timestamp, observable cue, hardware constraint and original adaptation. Distinguish research, measurement, opinion and inference. Do not export proprietary content to a service without authorization.
 

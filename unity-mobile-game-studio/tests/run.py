@@ -8,7 +8,7 @@ if __name__=="__main__":
     a=p.parse_args()
     here=Path(__file__).resolve().parent
     root=here.parent
-    scripts=[[here/x] for x in ["check.py","test_studio.py","test_health.py","test_audit.py","test_extra.py"]]
+    scripts=[[here/x] for x in ["check.py","test_studio.py","test_health.py","test_audit.py","test_extra.py","test_memory.py"]]
     scripts.append([root/"scripts/mobile/test_mobile.py"])
     if a.distribution:
         scripts.extend([[here/"test_installer.py",a.distribution.resolve()],[a.distribution.resolve()/"install.py"]])

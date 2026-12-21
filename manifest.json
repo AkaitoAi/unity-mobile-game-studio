@@ -1,7 +1,7 @@
 {
-  "version": "1.1.4",
+  "version": "1.2.1",
   "files": {
-    "SKILL.md": "69b2e63237f966b3c4f995a70ff491e0293666db4514ad801216cad79a039acb",
+    "SKILL.md": "37a7aa5990ffa850a6cb090626a2d710da3c191d40f4381cd92ad065fbd4a03a",
     "agents/openai.yaml": "1b5a945e807c8d01385acfaedca674d34c8096a6fbeec34fd41a4d5af0a8dad3",
     "examples/CheckpointInteraction.cs": "d90cbec7cce905d8281629499f7fd99b0504285ea9626196334d2122080685ef",
     "examples/CheckpointRun.cs": "611b83a51fa02ce60f6efe593768b0f54eeaed663b7aa3639014383ac5b9b689",
@@ -23,7 +23,7 @@
     "references/cases.md": "ec147b5958716cb5909b3d67a426479e422a0ceb26916c01e5e487b651a1faa2",
     "references/change-contract.md": "a7a858d294702146d4a8b03263f3415a5351ca24b022a7003cca288eab6d72f8",
     "references/content.md": "011c3f6443a462350bee4066f5fd8a62bffd6d27b170dc56de60fc1dfc078ba8",
-    "references/coordination.md": "331d0ced7a6cfc6803ea25bdb1203a8cef133140f5797484c23eca3ca5e1dbb1",
+    "references/coordination.md": "e270c3c7db105d8dbb8d3ce635ffa08e24abc87b489112d4ea8f24b410309737",
     "references/coverage.md": "9b6dd148d29a43eb758c2c837c2ea5a76c470e2e53cbb25a91e559d1118bb996",
     "references/editor-validation.md": "ca29563ceb50f0f00083594eb7e005c90706f1c7dd39e1bd825a8f6487ecb10e",
     "references/editor.md": "f8af7ab36ccb00ef3be9a08a077a1fff35779e2fb998bf776b2223aaff43dd25",
@@ -34,7 +34,7 @@
     "references/engineering/systems.md": "49794ab64c0052bdbfb5e4053662517ee0f9b4ca7ab9a53ffc9d985db6f5e535",
     "references/git-recovery.md": "ef54e6a1eb19678a2f1aab1b852029a91d90d80b00f54e8a309fe81aa01ebc12",
     "references/global-routing.md": "fb81c5a218074b9da4d124311425545e16aa071db5abb5c4e8f8cd25abce8161",
-    "references/index.md": "11468d27064aa37c5f591b6b0c3fba1f55dcc3978c2a04e76c3994732dd479f0",
+    "references/index.md": "98e53989d8bee7c7a37d75814108b00acf2f0b897a2763809411b6bcb206d268",
     "references/mobile/audit.md": "22190dc714d6a7f7a3007ff1a32db1723a6b1a03b8ea48b1b39e9b31934f0cda",
     "references/mobile/benchmarks.md": "e339356a1eaed909036025571d0bc76c8f6070f261053b0a7b55daf5a3100d85",
     "references/mobile/delivery.md": "b6cdaf0d59ac6bf9971b40eb261a8899fe1eb371986006e95851206f4cdf8ff9",
@@ -44,6 +44,7 @@
     "references/mobile/tools.md": "4775a58148586f4c2e70f6d54bbd6a140a39db56aea5bcca5376a28b4ed1a7bd",
     "references/operating-guide.md": "224b6719b45d2b1a0c80af8240bb0029af6b52be258243342c9d13dc7f0e58e1",
     "references/optional-networking.md": "c631c3d061174489d697d2861651308e0c649e38769714f114d4b245cead0725",
+    "references/project-memory.md": "873c0ad70f34c8abb56b9609e5c1a7d2610b456d7505e44f18e0c91ad77e11b7",
     "references/router.md": "63b571127c2709d9471234d4c42a080eb44520336db128be5c7d6a946697bc36",
     "references/safety.md": "807e4f4a62fa37a720179e81dd1638692b37ba7a9c741fc9ea83e29eaa32e88a",
     "references/save.md": "76288a3722ffd2e54c25b2f9c4dab7626971030cde045fae52c36daacaaa9743",
@@ -80,6 +81,7 @@
     "scripts/mobile/mobile.py": "c85c009ba7d35bc8a9e4d7b943c892d6a242a89db39e2ab3f65c5f3f7d53b428",
     "scripts/mobile/test_mobile.py": "7426ec49fa12fa8b91122907601d28e865d395a2a010119ed11441c2f450e7cb",
     "scripts/plan.py": "45dcaab5b72f3a13a64e2240eead6b8b406215affa36f390c733f7ec0df5db3c",
+    "scripts/project_memory.py": "02e34340938b8ace619bf72eb512e63cb9cf7505613956344c13d0a8b83ed002",
     "scripts/route.py": "a81100d7df9d9c7459f559b539b9a832316c1a2fc85ef206259e90e8012634e0",
     "scripts/snapshot.py": "48b8ca83e97eec0dc9cab5b9cddd1de048ea024758307fe9cbd79e7f2c7080ac",
     "scripts/studio.py": "52f9720e0810edcfe7cc64dfb154abde453f4d52837bb870d6af96b498180369",
@@ -92,11 +94,12 @@
     "tests/check.py": "a541c4b7a771c70d63fd5cc2e773742026c98348ed22dd14cc1f44ba3e1302d4",
     "tests/compile_examples.py": "0b8eb622d58b2ec9610efb05aece96972d1b84aba947232e18ee842e22540370",
     "tests/play_fixture.py": "d8bd45e9baaf68ea262f2781b0f07b53533402e2c290905bfd1242709ba2d3b1",
-    "tests/run.py": "7b78752cb6acd72d3f03ebdfe439241d3544c972e5b0c1a3a8c2400088e955fb",
+    "tests/run.py": "46ecf8c18a5ecc98aa34d51c50c987e1e04de01f64f13f8654859e8106ad6534",
     "tests/test_audit.py": "ef364bbc7fe81c72c76acd174ed2ea4a36f8972b23ff8c77a1413d59e9c1f5dd",
     "tests/test_extra.py": "9091312d75a3a3f7be3821f09c142f19e003fd07799bc1d3ae38f7e42f7b75d8",
     "tests/test_health.py": "fba75ff5e34879c7dbb76372fe1599900d212a707d750bd3b1fd619338d6d327",
     "tests/test_installer.py": "6291b60db9426bca2c04f3e7a69db657319ada4aca2adbf7574437bd862ceee6",
+    "tests/test_memory.py": "5c9e16439f6f8df11f51f48c46bf372c0fc20c56fc508746ba77660d80c4d848",
     "tests/test_studio.py": "a7a74045acb88a404a7963fd9151b9bb5dc56aaf5ddc72fddcedeacec50b157d"
   }
 }

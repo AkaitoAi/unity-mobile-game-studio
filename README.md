@@ -1,8 +1,8 @@
 # Unity Mobile Game Studio
 
-**Installer v1.1.5 · Skill v1.1.4**
+**Skill and installer v1.2.1**
 
-Already on v1.1.4? Extract this release and run `python install.py --enable-routing` to opt in to direct local reads. Check `direct_reads` with `python install.py --check-routing`. Restart Codex. The 97 skill files stay unchanged.
+[Project memory](unity-mobile-game-studio/references/project-memory.md) stores concise decisions and evidence in Docs/AI/Memory inside each Unity project. Existing stock v1.1.4 or v1.2.0 users run `python install.py --compare`, review the changes, then `python install.py --upgrade` and `python install.py --verify`. Previously enabled direct routing remains valid.
 
 A portable Codex skill for building, updating and testing Unity mobile games on Android and iOS. It covers scene and prefab diagnosis, C# architecture, game feel, mobile performance and QA. User-facing replies default to Roman Urdu. Technical guides are in English.
 
