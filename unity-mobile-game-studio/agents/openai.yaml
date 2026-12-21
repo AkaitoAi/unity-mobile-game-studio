@@ -1,0 +1,4 @@
+interface:
+  display_name: "Unity Mobile Game Studio"
+  short_description: "Build, polish and verify Unity games for Android and iOS"
+  default_prompt: "Use $unity-mobile-game-studio to inspect this Unity game and prioritize mobile gameplay issues."

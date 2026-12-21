@@ -1,0 +1,10 @@
+{
+  "paths": {
+    "buildRoot": null,
+    "backupRoot": null,
+    "profilingRoot": null,
+    "cacheRoot": null,
+    "unityEditor": null,
+    "androidSDK": null
+  }
+}

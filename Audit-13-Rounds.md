@@ -1,0 +1,45 @@
+# Unity Mobile Game Studio · 13-round implementation audit
+
+**Verdict.** Version 1.0.0 did not fully implement the approved scope. It contained useful condensed guidance, a reference kit and executable helpers. Several workflows were represented by a table entry or a suggestion, and the original validation did not demonstrate live Unity behaviour. Version 1.1.0 adds concrete workflows, executable utilities, tests and traceability. It preserves the approved exclusions. Evidence is divided into guidance, executable fixture checks and tests still requiring a target project or device.
+
+**Change set.** Compared by relative path and SHA-256 against the unmodified installed 1.0.0 manifest. 53 → 95 payload files, 42 added, 13 changed, zero removed. The payload and distribution files are counted separately. File totals are an inventory, not a quality score.
+
+## Read the evidence
+
+- [Complete decision map](unity-mobile-game-studio/references/coverage.md) links all 13 rounds, including final special questions and the service exclusion.
+- [Engineering evidence](unity-mobile-game-studio/references/engineering/audit.md) maps implementation examples, systems and patterns.
+- [Creative and gameplay evidence](unity-mobile-game-studio/references/studio/audit.md) maps the game design, feel, art, controller and audio decisions.
+- [Platform and performance evidence](unity-mobile-game-studio/references/mobile/audit.md) separates executable checks from device-dependent procedures.
+- [Automation crosswalk](unity-mobile-game-studio/references/automation.md) lists actual command entry points instead of assuming a filename is an implementation.
+- [Validation report](Validation-Report.md) explains assertions, test conditions and limits.
+
+## Findings and corrective work
+
+| Round | What the first version lacked or compressed | 1.1.0 response and evidence |
+|---|---|---|
+| 1 · Philosophy | Role and scope choices were scattered. Automatic selection could collide with older skills | [Operating guide](unity-mobile-game-studio/references/operating-guide.md) defines five effort levels, risk escalation, autonomy and approval boundaries. Use explicit invocation for deterministic selection |
+| 2 · Architecture | Pattern matrix existed, but system ownership and reusable module acceptance were thin | [System contracts](unity-mobile-game-studio/references/engineering/systems.md), assembly and export checks, typed contexts and [tuning examples](unity-mobile-game-studio/examples/Tuning.cs). The 31 decision rows are alternatives, not simultaneous dependencies |
+| 3 · Feel | Presets and feedback guidance lacked complete tuning and verification examples | [Input profiles](unity-mobile-game-studio/examples/SpeedProfile.cs), [interaction workshop](unity-mobile-game-studio/references/studio/integration-lab.md), [Play Mode exercise](unity-mobile-game-studio/examples/Checks/PanelSmoke.cs). Human enjoyment and hardware haptics remain project tests |
+| 4 · Performance | Earlier comparison and memory utilities lacked real presentation sample collection and deeper route budgets | [Budget lab](unity-mobile-game-studio/references/mobile/benchmarks.md) and [mobile command](unity-mobile-game-studio/scripts/mobile/mobile.py) add optional actual-present sampling, tail metrics, thermal and device probes. Fixtures used, no claimed speed gain |
+| 5 · Engineering workflow | Intake, handoff and regression decisions were largely prose | [Plan](unity-mobile-game-studio/scripts/plan.py), [delivery forms](unity-mobile-game-studio/templates/delivery.md) and [workflows](unity-mobile-game-studio/references/work.md) combine explicit evidence gates and operator responsibilities |
+| 6 · Assets, plugins and persistence | No selected hierarchy validator, explicit import decision matrix or hands-on transaction drills | [Editor inspection](unity-mobile-game-studio/examples/Editor/SelectionAudit.cs), [asset playbook](unity-mobile-game-studio/references/content.md), [transactions](unity-mobile-game-studio/references/transactions.md). Existing protected integrations preserved |
+| 7 · Game design | Short genre rows and example arithmetic did not supply a repeatable multi-profile simulation | [Genre workshops](unity-mobile-game-studio/references/studio/genre-workshop.md), [simulator](unity-mobile-game-studio/scripts/economy.py) and [sample input](unity-mobile-game-studio/templates/economy.json). Five profiles × 1,000 seeded runs. Results are model outputs |
+| 8 · Art and UX | Creative direction and visual audit criteria were abbreviated | [Production lab](unity-mobile-game-studio/references/studio/visual-lab.md), layout, shader, lighting, character, feedback and asset replacement review. Target art review still needs actual screen captures |
+| 9 · Gameplay | Missing practical controller handoff examples and detailed cross-plugin tests | [Input contexts](unity-mobile-game-studio/examples/InputContexts.cs), [integration lab](unity-mobile-game-studio/references/studio/integration-lab.md), calibrated handling and traffic tests. Installed plugin versions were not exercised |
+| 10 · Sound and story | Dialogue, cutscene failure paths and localization validation were mostly checklists | [Sound stage](unity-mobile-game-studio/references/studio/sound-stage.md), [localization CSV checks](unity-mobile-game-studio/scripts/locales.py) and accessibility probes. Actual font rendering and audio remain target-specific |
+| 11 · Mobile, QA, Git and safety | No isolated full-source rehearsal, no NUnit verdict, no guarded Android action helper, no actual Unity smoke run | [Snapshot recovery](unity-mobile-game-studio/scripts/snapshot.py), [Git runbook](unity-mobile-game-studio/references/git-recovery.md), [Android actions](unity-mobile-game-studio/scripts/mobile/gameplay.py), [mobile delivery](unity-mobile-game-studio/references/mobile/delivery.md) and disposable Unity tests |
+| 12 · Intelligence | Original keyword suggestions did not classify effort, protect read-only scope or discover version-matched tool candidates | [Discovery](unity-mobile-game-studio/scripts/discover.py), [plan](unity-mobile-game-studio/scripts/plan.py), [coordination](unity-mobile-game-studio/references/coordination.md) and reproducible tests. No background daemon or cross-project memory writes |
+| 13 · Delivery | No stock upgrade command, limited C# templates and incomplete behavioural proof | [Installer](install.py), prior-version manifest, drift refusal, original-directory backup, [test runner](unity-mobile-game-studio/tests/run.py), [compiled samples](unity-mobile-game-studio/examples/README.md), optional networking decision reference and refreshed bilingual guides |
+
+## Specific defects closed in review
+
+1. The old scan could identify an external GUID but could not distinguish a dangling local fileID. The new scan indexes local headers, event methods, required component slots and binary exclusions. The Unity selection example covers active and inactive descendants with duplicate selection handling.
+2. A lexical source scan could attribute a different method's work to Update. The dedicated code mode now balances method bodies and strips comment and string text. The older broad inventory remains heuristic. Roslyn and profiling still decide the diagnosis.
+3. A backup candidate filter originally matched legitimate names such as SecretLevel. It now checks narrower known credential patterns, records exclusions and verifies bytes after copying. Stop source writes first. This is not a filesystem-wide atomic snapshot.
+4. A device can lose focus between inspection and input. The helper rechecks it immediately before and after dispatch, refuses ambiguous focus, and requests Android no-replace on fresh installations. A post-dispatch failure cannot undo an input. All device tests used fakes.
+5. A clean Editor exit alone masked an Editor Search indexing exception in an early Unity 6 fixture. The revised runner schedules fixture setup through the Editor callback, exits Play Mode before shutdown and checks diagnostics. Both final runs passed. This observation does not establish a fix to Unity's internal indexing implementation.
+6. The original installer refused existing destinations but had no controlled upgrade path. A verified known predecessor can now be upgraded. Arbitrary local edits, repeated upgrades and digest drift stop the operation.
+
+## Scope boundaries
+
+The later request to focus exclusively on gameplay overrides the earlier service recommendations. Ads, IAP, monetization, Firebase, Analytics and associated live operations remain deferred. No account, paid service, publishing or package changes. Multiplayer is optional design guidance. Windows-specific fixed drives were superseded by portable discovery. Similar interview filenames are consolidated by common owner into linked chapters and multi-command CLIs. These are working references and tools, not dozens of automatically installed Unity subsystems. Hardware, language shaping, plugin behaviour and long-running gameplay require real targets. No claim of universal PC compatibility is made.

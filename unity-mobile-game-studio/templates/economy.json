@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "runs": 1000,
+  "attemptLimit": 60,
+  "start": 0,
+  "price": 300,
+  "successCoins": 60,
+  "failureCoins": 0,
+  "profiles": [
+    {"name": "Beginner", "success": 0.4, "seconds": 115},
+    {"name": "Casual", "success": 0.6, "seconds": 100},
+    {"name": "Average", "success": 0.75, "seconds": 90},
+    {"name": "Skilled", "success": 0.9, "seconds": 75},
+    {"name": "Completionist", "success": 0.85, "seconds": 140}
+  ]
+}
