@@ -1,7 +1,7 @@
 {
-  "version": "1.1.1",
+  "version": "1.1.2",
   "files": {
-    "SKILL.md": "6218840079c1d7edf32d027136f44343f96231f8b021604fda8e372865c0d18f",
+    "SKILL.md": "a25d3af53e14d687d8c0ea93fe9232701a1cd8178d242d2029a2a0f5f1b76262",
     "agents/openai.yaml": "1b5a945e807c8d01385acfaedca674d34c8096a6fbeec34fd41a4d5af0a8dad3",
     "examples/CheckpointInteraction.cs": "d90cbec7cce905d8281629499f7fd99b0504285ea9626196334d2122080685ef",
     "examples/CheckpointRun.cs": "611b83a51fa02ce60f6efe593768b0f54eeaed663b7aa3639014383ac5b9b689",
@@ -21,6 +21,7 @@
     "examples/Tuning.cs": "eac70f2eae651eda48b1323ff5a493807f2f469f23d8e01ed70f8314f19d1730",
     "references/automation.md": "55f082e5488110efe18c688fdc09e16804437dfea97b2bba5b61575032848d43",
     "references/cases.md": "ec147b5958716cb5909b3d67a426479e422a0ceb26916c01e5e487b651a1faa2",
+    "references/change-contract.md": "a7a858d294702146d4a8b03263f3415a5351ca24b022a7003cca288eab6d72f8",
     "references/content.md": "011c3f6443a462350bee4066f5fd8a62bffd6d27b170dc56de60fc1dfc078ba8",
     "references/coordination.md": "331d0ced7a6cfc6803ea25bdb1203a8cef133140f5797484c23eca3ca5e1dbb1",
     "references/coverage.md": "9b6dd148d29a43eb758c2c837c2ea5a76c470e2e53cbb25a91e559d1118bb996",

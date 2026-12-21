@@ -1,3 +1,7 @@
+# 1.1.2
+
+Shorter entry point and scoped evidence reads. Detailed change requirements load before edits. No changes to gameplay, global activation or protected integrations.
+
 # 1.1.1
 
 Optional global Unity routing, verified backup, duplicate and override guards, read-only routing check, and stock upgrades from 1.0.0 or 1.1.0. No gameplay or SDK changes.

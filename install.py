@@ -114,10 +114,14 @@ def main():
         if recent.exists() and before==json.loads(recent.read_text(encoding="utf8"))["files"]:
             prior=before
             previous="1.1.0"
+        recent=BASE/"previous-1.1.1.json"
+        if recent.exists() and before==json.loads(recent.read_text(encoding="utf8"))["files"]:
+            prior=before
+            previous="1.1.1"
         report.update(status="compared",installed=previous if before==prior else pkg["version"] if before==records else "custom or unknown",added=sorted(records.keys()-before.keys()),removed=sorted(before.keys()-records.keys()),changed=sorted(k for k in records.keys() & before.keys() if records[k]!=before[k]))
         if a.upgrade:
             if before!=prior:
-                raise ValueError("Only a verified clean 1.0.0 or 1.1.0 installation can be upgraded")
+                raise ValueError("Only a verified clean 1.0.0, 1.1.0 or 1.1.1 installation can be upgraded")
             vault=parent.parent/"skill-backups"
             if linked(vault) or vault.resolve()==parent:
                 raise ValueError("Unsafe backup root")

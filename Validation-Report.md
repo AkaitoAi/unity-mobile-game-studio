@@ -29,3 +29,7 @@ Production Android deployment, actual ADB streaming, multi-touch, sustained prof
 ## Patch 1.1.1
 
 96 skill files. The optional rule was tested in a temporary Codex home with a fresh install, original instruction backup, repeat enable, duplicate prevention, custom block refusal and override detection. The real global installation upgraded from stock 1.1.0 and passed --check-routing without rewriting existing instructions. The 25 Python fixture tests, 12 routing examples and 396 local link occurrences passed. The same rule previously loaded the full skill in three fresh Unity sessions and skipped one unrelated question on the authoring host. Other hosts may differ. The Play Mode results above apply to unchanged 1.1.0 gameplay samples.
+
+## Patch 1.1.2
+
+97 skill files. All 25 Python fixture tests passed. Verified a stock 1.1.1 upgrade with backup and checked installed routing. Entry length fell from 5,488 to 1,588 characters with normalized line endings. Session token savings vary by task and were not measured.
