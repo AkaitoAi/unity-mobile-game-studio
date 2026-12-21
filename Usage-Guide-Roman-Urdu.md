@@ -22,3 +22,12 @@ Compile pass ka matlab gameplay verified hona nahi hai. Play Mode, device aur re
 ## Commands
 
 Skill folder se python scripts/route.py "RCC car flip" relevant references suggest karega. python scripts/studio.py env local tools dikhayega. python scripts/health.py PROJECT static audit ka draft deta hai. PROJECT ki jagah apne project ka quoted path dein. Findings ko Unity mein verify karein. Backup ka default dry run hai. Physical backup ke liye project se bahar naya trusted folder chahiye.
+
+## Automatic Unity routing
+
+Install ya upgrade ke baad agar har Unity task par skill load karwana chahte hain to pehle [global rule](unity-mobile-game-studio/references/global-routing.md) dekhein. Pehli command global AGENTS.md ka backup bana kar rule add karti hai. Doosri sirf configuration verify karti hai.
+
+    python install.py --enable-routing
+    python install.py --check-routing
+
+Naya session khol kar skill ka naam diye baghair Unity ka sawal poochein aur SKILL.md ka successful read check karein. Rollback ke liye sirf added section hatayein ya baad ki changes compare karke backup restore karein.

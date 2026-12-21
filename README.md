@@ -30,3 +30,12 @@ Run local checks with `python -B unity-mobile-game-studio/tests/run.py --distrib
 ## License
 
 [MIT](LICENSE). Third-party tools and Unity plugins are not bundled.
+
+## Automatic Unity routing
+
+After installation or upgrade, opt in to loading the skill even when the Codex skill catalog is truncated. Review [the exact rule](unity-mobile-game-studio/references/global-routing.md) first. This changes the active global Codex AGENTS.md. Existing instructions are backed up before adding the rule. A conflicting custom rule or active override stops the operation.
+
+    python install.py --enable-routing
+    python install.py --check-routing
+
+Start a fresh Codex session. Ask a Unity question without naming the skill and confirm a successful SKILL.md read in the session log. The check command verifies configuration only. To undo, remove just the exact added section or restore the reported backup after comparing later edits.

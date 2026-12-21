@@ -35,3 +35,5 @@ The examples are adaptation sources outside a Unity project. Never import their 
 - [Optional networking](optional-networking.md) only for design and existing transport review.
 - [Design and technical forms](../templates/delivery.md) for integration, modules and acceptance.
 - [Delivery audit](coverage.md) only when tracing the approved scope.
+
+- [Global Unity routing](global-routing.md) is the optional installer-managed instruction block for Codex.

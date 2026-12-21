@@ -42,12 +42,54 @@ def stage(src,target,records):
             f.write((src/rel).read_bytes())
     validate(target,records)
 
+def routing(target,enable):
+    home=Path(os.environ.get("CODEX_HOME") or Path.home()/".codex").expanduser().resolve()
+    if target.parent!=(home/"skills").resolve():
+        raise ValueError("Routing requires the active CODEX_HOME skills directory")
+    f=home/"AGENTS.md"
+    override=home/"AGENTS.override.md"
+    if linked(f) or linked(override) or (override.exists() and override.read_bytes().strip()):
+        raise ValueError("Check linked instructions or an active AGENTS.override.md manually")
+    old=f.read_bytes() if f.exists() else None
+    text=(old or b"").decode("utf-8-sig").replace("\r\n","\n")
+    block=(target/"references/global-routing.md").read_text(encoding="utf8").strip()
+    if text.count(block)==1 and text.count("## Mandatory Unity skill routing")==1:
+        return {"routing":"verified","instructions":str(f)}
+    if not enable:
+        raise ValueError("Matching global routing block absent or duplicated")
+    if "## Mandatory Unity skill routing" in text or NAME in text:
+        raise ValueError("Existing custom routing detected. Review before merging.")
+    raw=old or b""
+    bom=b"\xef\xbb\xbf" if raw.startswith(b"\xef\xbb\xbf") else b""
+    nl=b"\r\n" if b"\r\n" in raw else b"\n"
+    data=bom+block.encode().replace(b"\n",nl)+nl+nl+raw[len(bom):]
+    vault=home/"skill-backups"
+    if linked(vault):
+        raise ValueError("Linked backup root")
+    vault.mkdir(exist_ok=True)
+    folder=Path(tempfile.mkdtemp(prefix="unity-routing-",dir=vault))
+    if old is not None:
+        backup=folder/"AGENTS.md.original"
+        backup.write_bytes(old)
+        if backup.read_bytes()!=old:
+            raise ValueError("Backup mismatch")
+    staged=folder/"incoming"
+    staged.write_bytes(data)
+    if linked(f) or (f.read_bytes() if f.exists() else None)!=old:
+        raise ValueError("Instructions changed during installation")
+    os.replace(staged,f)
+    if f.read_bytes()!=data:
+        raise ValueError("Routing write failed")
+    return dict(routing(target,False),backup=str(backup) if old is not None else None)
+
 def main():
     p=argparse.ArgumentParser(description="Check, install or upgrade an exact unmodified studio installation")
     p.add_argument("--skills-dir",type=Path,default=Path(os.environ.get("CODEX_HOME") or Path.home()/".codex")/"skills")
     g=p.add_mutually_exclusive_group()
     for action in ("install","verify","compare","upgrade"):
         g.add_argument("--"+action,action="store_true")
+    g.add_argument("--enable-routing",action="store_true",help="Back up and add the global Unity rule to Codex AGENTS.md")
+    g.add_argument("--check-routing",action="store_true",help="Verify the global routing block without writing")
     a=p.parse_args()
     src=BASE/NAME
     pkg=json.loads((BASE/"manifest.json").read_text(encoding="utf-8-sig"))
@@ -57,16 +99,25 @@ def main():
     if linked(target) or target.resolve().is_relative_to(src) or src.is_relative_to(target.resolve()):
         raise ValueError("Keep installed and package folders separate and free of links")
     report=dict(status="checked package only",version=pkg["version"],files=len(records),target=str(target))
+    if a.enable_routing or a.check_routing:
+        validate(target,records)
+        report.update(routing(target,a.enable_routing))
+        report["status"]="checked installed routing"
     if a.verify:
         validate(target,records)
         report["status"]="verified installed files"
     if a.compare or a.upgrade:
         prior=json.loads((BASE/"previous-1.0.0.json").read_text(encoding="utf8"))["files"]
         before=hashes(target)
-        report.update(status="compared",installed="1.0.0" if before==prior else pkg["version"] if before==records else "custom or unknown",added=sorted(records.keys()-before.keys()),removed=sorted(before.keys()-records.keys()),changed=sorted(k for k in records.keys() & before.keys() if records[k]!=before[k]))
+        previous="1.0.0"
+        recent=BASE/"previous-1.1.0.json"
+        if recent.exists() and before==json.loads(recent.read_text(encoding="utf8"))["files"]:
+            prior=before
+            previous="1.1.0"
+        report.update(status="compared",installed=previous if before==prior else pkg["version"] if before==records else "custom or unknown",added=sorted(records.keys()-before.keys()),removed=sorted(before.keys()-records.keys()),changed=sorted(k for k in records.keys() & before.keys() if records[k]!=before[k]))
         if a.upgrade:
             if before!=prior:
-                raise ValueError("Only a verified clean 1.0.0 installation can be upgraded")
+                raise ValueError("Only a verified clean 1.0.0 or 1.1.0 installation can be upgraded")
             vault=parent.parent/"skill-backups"
             if linked(vault) or vault.resolve()==parent:
                 raise ValueError("Unsafe backup root")

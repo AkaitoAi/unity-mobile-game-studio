@@ -26,3 +26,6 @@ From the distribution root run python install.py --verify after installation. Fr
 ## Limits
 
 Production Android deployment, actual ADB streaming, multi-touch, sustained profiling, iPhone/iPad, Apple toolchain, macOS/Linux portability, third-party controllers and an actual shipped game were not tested. Running the skill on a new host still requires discovery, tool compatibility and explicit permission for external effects. There are no claimed performance gains, crash fixes, store approvals or real-player results.
+## Patch 1.1.1
+
+96 skill files. The optional rule was tested in a temporary Codex home with a fresh install, original instruction backup, repeat enable, duplicate prevention, custom block refusal and override detection. The real global installation upgraded from stock 1.1.0 and passed --check-routing without rewriting existing instructions. The 25 Python fixture tests, 12 routing examples and 396 local link occurrences passed. The same rule previously loaded the full skill in three fresh Unity sessions and skipped one unrelated question on the authoring host. Other hosts may differ. The Play Mode results above apply to unchanged 1.1.0 gameplay samples.

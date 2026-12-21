@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "files": {
     "SKILL.md": "6218840079c1d7edf32d027136f44343f96231f8b021604fda8e372865c0d18f",
     "agents/openai.yaml": "1b5a945e807c8d01385acfaedca674d34c8096a6fbeec34fd41a4d5af0a8dad3",
@@ -32,7 +32,8 @@
     "references/engineering/patterns.md": "26ccbc90660a30df77491a8cfce7b7ea87bbacf4f78830af4102347b8cb2b7b9",
     "references/engineering/systems.md": "49794ab64c0052bdbfb5e4053662517ee0f9b4ca7ab9a53ffc9d985db6f5e535",
     "references/git-recovery.md": "ef54e6a1eb19678a2f1aab1b852029a91d90d80b00f54e8a309fe81aa01ebc12",
-    "references/index.md": "04739666de5e1f610dbd3c8f55e1f51bddbe01c6b201e98fc7c45f56e551a3bd",
+    "references/global-routing.md": "4d3415f65af9fbeb11a0a3a058b6a6ac1752bc85330092c9bcc0e112be8f764e",
+    "references/index.md": "11468d27064aa37c5f591b6b0c3fba1f55dcc3978c2a04e76c3994732dd479f0",
     "references/mobile/audit.md": "22190dc714d6a7f7a3007ff1a32db1723a6b1a03b8ea48b1b39e9b31934f0cda",
     "references/mobile/benchmarks.md": "e339356a1eaed909036025571d0bc76c8f6070f261053b0a7b55daf5a3100d85",
     "references/mobile/delivery.md": "b6cdaf0d59ac6bf9971b40eb261a8899fe1eb371986006e95851206f4cdf8ff9",

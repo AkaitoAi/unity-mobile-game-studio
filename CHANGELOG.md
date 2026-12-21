@@ -1,3 +1,7 @@
+# 1.1.1
+
+Optional global Unity routing, verified backup, duplicate and override guards, read-only routing check, and stock upgrades from 1.0.0 or 1.1.0. No gameplay or SDK changes.
+
 # 1.1.0
 
 Audit revision. Added four requirement ledgers, graded task routing, owner and system worksheets, gameplay and creative workshops, platform benchmarks, Editor selection validator, portable discovery, serialized and code inspection, assembly and diagnostics reports, isolated snapshot recovery, Android focus guards and optional deployment, timing samples, NUnit interpretation, locale checks, economy simulation, deterministic C# test runner, isolated Play Mode fixture and verified stock upgrade. The approved deferred service scope remains unchanged. Keep machine-specific overrides external. Compare a stock 1.0.0 before authorizing upgrade.
