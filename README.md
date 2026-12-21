@@ -1,5 +1,9 @@
 # Unity Mobile Game Studio
 
+**Installer v1.1.5 · Skill v1.1.4**
+
+Already on v1.1.4? Extract this release and run `python install.py --enable-routing` to opt in to direct local reads. Check `direct_reads` with `python install.py --check-routing`. Restart Codex. The 97 skill files stay unchanged.
+
 A portable Codex skill for building, updating and testing Unity mobile games on Android and iOS. It covers scene and prefab diagnosis, C# architecture, game feel, mobile performance and QA. User-facing replies default to Roman Urdu. Technical guides are in English.
 
 ## Install

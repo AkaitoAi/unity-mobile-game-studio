@@ -1,5 +1,9 @@
 # Doosre PC par installation
 
+**Installer 1.1.5 aur skill 1.1.4**
+
+Agar skill 1.1.4 installed hai to dobara install ya upgrade na karein. Naye installer se `python install.py --verify`, phir optional `python install.py --enable-routing` aur `python install.py --check-routing` chalayein. `direct_reads` true hona chahiye. Naya session kholein. [Local read order](Installation.md) dekhein. Personal topic files aur shell settings mein tabdeeli nahi hogi.
+
 ZIP ko Unity project se bahar nayi directory mein extract karein. Python 3.10 ya newer chahiye. Extracted folder mein terminal khol kar ye commands chalayein.
 
     python install.py

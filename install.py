@@ -1,6 +1,12 @@
 import argparse,hashlib,json,os,sys,tempfile
 from pathlib import Path
 
+INSTALLER_VERSION="1.1.5"
+READ_ORDER="""## Unity local read order
+
+The PowerShell example above is fallback only. For Unity activation the first tool must be local desktop_commander.read_file with the supplied absolute SKILL.md path or known global path when available. Do not call shell for these local reads or discovery when local Desktop Commander works. Keep shell for builds, tests, searches and other work needing it. If app runtime provisioning fails, do not retry that runtime for file reads.
+
+Discover unknown paths once. For small tasks, in one functions.exec turn await local list_directory then read_multiple_files for the selected scene, scripts, relevant metadata and required guidance together. Process all returned blocks. Reuse unchanged evidence. Expand for missing evidence and safety."""
 NAME="unity-mobile-game-studio"
 BASE=Path(__file__).resolve().parent
 
@@ -58,19 +64,35 @@ def routing(target,enable):
     if not sep or not prefix.strip():
         raise ValueError("Invalid routing template")
     legacy=heading+body
-    if text.count(legacy)==1 and text.count(heading)==1:
-        present=prefix.strip() in text
-        if present or not enable:
-            return {"routing":"verified","local_reads":present,"instructions":str(f)}
-        block=prefix.strip()
+    order_title=READ_ORDER.splitlines()[0]
+    configured=text.count(legacy)==1 and text.count(heading)==1
+    present=prefix.strip() in text
+    ordered=READ_ORDER in text
+    if text.count(order_title)!=int(ordered) or text.count(prefix.strip())>1:
+        raise ValueError("Custom or duplicate local read rules detected. Review before merging.")
+    if configured:
+        if not enable or (present and ordered):
+            return dict(routing="verified",local_reads=present,direct_reads=ordered,instructions=str(f))
+        block="" if present else prefix.strip()
     elif not enable:
         raise ValueError("Matching global routing block absent or duplicated")
-    elif heading in text or NAME in text:
+    elif heading in text or NAME in text or ordered or present:
         raise ValueError("Existing custom routing detected. Review before merging.")
     raw=old or b""
     bom=b"\xef\xbb\xbf" if raw.startswith(b"\xef\xbb\xbf") else b""
     nl=b"\r\n" if b"\r\n" in raw else b"\n"
-    data=bom+block.encode().replace(b"\n",nl)+nl+nl+raw[len(bom):]
+    def encode(value):
+        return value.encode().replace(b"\n",nl)
+    body_bytes=raw[len(bom):]
+    if not ordered:
+        if configured:
+            marker=encode(legacy)
+            if body_bytes.count(marker)!=1:
+                raise ValueError("Mixed line endings in existing routing. Review before merging.")
+            body_bytes=body_bytes.replace(marker,marker+nl+nl+encode(READ_ORDER),1)
+        else:
+            block+="\n\n"+READ_ORDER
+    data=bom+(encode(block)+nl+nl if block else b"")+body_bytes
     vault=home/"skill-backups"
     if linked(vault):
         raise ValueError("Linked backup root")
@@ -106,7 +128,7 @@ def main():
     target=parent/NAME
     if linked(target) or target.resolve().is_relative_to(src) or src.is_relative_to(target.resolve()):
         raise ValueError("Keep installed and package folders separate and free of links")
-    report=dict(status="checked package only",version=pkg["version"],files=len(records),target=str(target))
+    report=dict(installer_version=INSTALLER_VERSION,status="checked package only",version=pkg["version"],files=len(records),target=str(target))
     if a.enable_routing or a.check_routing:
         validate(target,records)
         report.update(routing(target,a.enable_routing))

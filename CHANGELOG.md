@@ -1,3 +1,7 @@
+# 1.1.5 installer · 1.1.4 skill
+
+Optional routing now prioritizes direct local reads, combines discovery with relevant evidence, and keeps PowerShell available for builds, tests and fallback. Re-enabling routing migrates standard earlier rules with a backup. The skill manifest is unchanged.
+
 # 1.1.4
 
 Local file routing, grouped reads, scoped retries and evidence reuse. Existing safeguards remain mandatory.

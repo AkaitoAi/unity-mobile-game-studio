@@ -1,5 +1,17 @@
 # Unity Mobile Game Studio 1.1.4
 
+**Installer 1.1.5 with skill 1.1.4**
+
+For installed v1.1.4 skip installation and upgrade. From this release run `python install.py --verify`, then the optional routing commands below. The installer reports both versions. Earlier routing can still be valid with `direct_reads: false`. Enabling routing adds the missing read order with backup. Review the base rule and the additional section below. Existing personal topic guides and shell configuration stay local.
+
+```markdown
+## Unity local read order
+
+The PowerShell example above is fallback only. For Unity activation the first tool must be local desktop_commander.read_file with the supplied absolute SKILL.md path or known global path when available. Do not call shell for these local reads or discovery when local Desktop Commander works. Keep shell for builds, tests, searches and other work needing it. If app runtime provisioning fails, do not retry that runtime for file reads.
+
+Discover unknown paths once. For small tasks, in one functions.exec turn await local list_directory then read_multiple_files for the selected scene, scripts, relevant metadata and required guidance together. Process all returned blocks. Reuse unchanged evidence. Expand for missing evidence and safety.
+```
+
 Extract the whole ZIP into a new folder outside your Unity project. Keep install.py, manifest.json and unity-mobile-game-studio together. Use a trusted Python 3.10+ installation. No pip packages are required. From the extracted directory run
 
     python install.py
@@ -26,3 +38,7 @@ After installation or upgrade, opt in to loading the skill even when the Codex s
 Start a fresh Codex session. Ask a Unity question without naming the skill and confirm a successful SKILL.md read in the session log. The check command verifies configuration only. To undo, remove just the exact added section or restore the reported backup after comparing later edits.
 
 Run `python install.py --enable-routing` after upgrading to add the local reader preference with backup. Check with `python install.py --check-routing`. Existing routing remains valid.
+
+## Optional personal topic rules
+
+Keep critical protections and routing in AGENTS.md. If you already use separate topic guides, load them when a decision needs their guidance. An ordinary pause review does not require ad timing rules. Routine allocation-free coding does not require a profiling guide. For UI animation include the applicable motion guidance. Preserve mandatory project checks. The installer does not split or replace personal rules.

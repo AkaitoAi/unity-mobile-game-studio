@@ -37,3 +37,7 @@ Production Android deployment, actual ADB streaming, multi-touch, sustained prof
 ## Patch 1.1.3
 
 Three fresh read-only Unity sessions loaded the skill. A fourth arithmetic prompt skipped it. The profiling checklist required no additional playbook reads. The host also preferred a direct file reader in its personal instructions. That preference is optional and is not installed by this package. Complex editing workloads were not benchmarked.
+
+## Installer 1.1.5 with skill 1.1.4
+
+The 97 installed files and manifest remain unchanged. Routing tests exercise a fresh install, older rules with and without the local reader preference, UTF-8 BOM, LF and CRLF, backup integrity, repeated enable, custom rule protection and override refusal. Machine-specific helpers and private preferences are excluded. Usage varies by host, cache and task.

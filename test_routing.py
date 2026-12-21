@@ -22,7 +22,25 @@ with tempfile.TemporaryDirectory() as t:
     assert not call("--check-routing")["local_reads"]
     assert Path(call("--enable-routing")["backup"]).read_bytes()==old
     assert call("--check-routing")["local_reads"]
-    assert f.read_bytes().endswith(old)
+    assert old.strip() in f.read_bytes()
+    assert call("--check-routing")["direct_reads"]
+    for newline in (b"\n",b"\r\n"):
+        template=Path(__file__).parent/"unity-mobile-game-studio/references/global-routing.md"
+        raw=template.read_text(encoding="utf8").strip().encode().replace(b"\n",newline)
+        before=b"\xef\xbb\xbf"+orig+newline+raw+newline+newline+orig
+        f.write_bytes(before)
+        assert not call("--check-routing")["direct_reads"]
+        assert f.read_bytes()==before
+        result=call("--enable-routing")
+        assert result["direct_reads"] and Path(result["backup"]).read_bytes()==before
+        after=f.read_bytes()
+        assert after.startswith(before.rstrip().split(raw)[0]+raw) and after.endswith(newline+newline+orig)
+        assert after.count(b"## Unity local read order")==1
+        call("--enable-routing")
+        assert f.read_bytes()==after
+        f.write_bytes(before+newline+b"## Unity local read order"+newline+b"custom")
+        call("--enable-routing",False)
+        assert f.read_bytes().endswith(b"custom")
     f.write_text("## Mandatory Unity skill routing\ncustom")
     call("--enable-routing",False)
     (home/"AGENTS.override.md").write_text("Custom")
