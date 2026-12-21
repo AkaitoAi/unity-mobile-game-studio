@@ -1,7 +1,7 @@
 {
-  "version": "1.1.2",
+  "version": "1.1.3",
   "files": {
-    "SKILL.md": "a25d3af53e14d687d8c0ea93fe9232701a1cd8178d242d2029a2a0f5f1b76262",
+    "SKILL.md": "ca0bfaef6370762ce1c85c0756371f86d660843c0034eebc1891dea1fb93f2c2",
     "agents/openai.yaml": "1b5a945e807c8d01385acfaedca674d34c8096a6fbeec34fd41a4d5af0a8dad3",
     "examples/CheckpointInteraction.cs": "d90cbec7cce905d8281629499f7fd99b0504285ea9626196334d2122080685ef",
     "examples/CheckpointRun.cs": "611b83a51fa02ce60f6efe593768b0f54eeaed663b7aa3639014383ac5b9b689",

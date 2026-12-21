@@ -33,3 +33,7 @@ Production Android deployment, actual ADB streaming, multi-touch, sustained prof
 ## Patch 1.1.2
 
 97 skill files. All 25 Python fixture tests passed. Verified a stock 1.1.1 upgrade with backup and checked installed routing. Entry length fell from 5,488 to 1,588 characters with normalized line endings. Session token savings vary by task and were not measured.
+
+## Patch 1.1.3
+
+Three fresh read-only Unity sessions loaded the skill. A fourth arithmetic prompt skipped it. The profiling checklist required no additional playbook reads. The host also preferred a direct file reader in its personal instructions. That preference is optional and is not installed by this package. Complex editing workloads were not benchmarked.

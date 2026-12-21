@@ -1,3 +1,7 @@
+# 1.1.3
+
+Focused reads for routine questions, profiling and file reviews. Existing edit safeguards remain required.
+
 # 1.1.2
 
 Shorter entry point and scoped evidence reads. Detailed change requirements load before edits. No changes to gameplay, global activation or protected integrations.
