@@ -53,11 +53,19 @@ def routing(target,enable):
     old=f.read_bytes() if f.exists() else None
     text=(old or b"").decode("utf-8-sig").replace("\r\n","\n")
     block=(target/"references/global-routing.md").read_text(encoding="utf8").strip()
-    if text.count(block)==1 and text.count("## Mandatory Unity skill routing")==1:
-        return {"routing":"verified","instructions":str(f)}
-    if not enable:
+    heading="## Mandatory Unity skill routing"
+    prefix,sep,body=block.partition(heading)
+    if not sep or not prefix.strip():
+        raise ValueError("Invalid routing template")
+    legacy=heading+body
+    if text.count(legacy)==1 and text.count(heading)==1:
+        present=prefix.strip() in text
+        if present or not enable:
+            return {"routing":"verified","local_reads":present,"instructions":str(f)}
+        block=prefix.strip()
+    elif not enable:
         raise ValueError("Matching global routing block absent or duplicated")
-    if "## Mandatory Unity skill routing" in text or NAME in text:
+    elif heading in text or NAME in text:
         raise ValueError("Existing custom routing detected. Review before merging.")
     raw=old or b""
     bom=b"\xef\xbb\xbf" if raw.startswith(b"\xef\xbb\xbf") else b""
@@ -110,7 +118,7 @@ def main():
         prior=json.loads((BASE/"previous-1.0.0.json").read_text(encoding="utf8"))["files"]
         before=hashes(target)
         previous="1.0.0"
-        for version in ("1.1.0","1.1.1","1.1.2"):
+        for version in ("1.1.0","1.1.1","1.1.2","1.1.3"):
             recent=BASE/f"previous-{version}.json"
             if recent.exists() and before==json.loads(recent.read_text(encoding="utf8"))["files"]:
                 prior=before
@@ -119,7 +127,7 @@ def main():
         report.update(status="compared",installed=previous if before==prior else pkg["version"] if before==records else "custom or unknown",added=sorted(records.keys()-before.keys()),removed=sorted(before.keys()-records.keys()),changed=sorted(k for k in records.keys() & before.keys() if records[k]!=before[k]))
         if a.upgrade:
             if before!=prior:
-                raise ValueError("Only a verified clean 1.0.0, 1.1.0, 1.1.1 or 1.1.2 installation can be upgraded")
+                raise ValueError("Only a verified clean 1.0.0, 1.1.0, 1.1.1, 1.1.2 or 1.1.3 installation can be upgraded")
             vault=parent.parent/"skill-backups"
             if linked(vault) or vault.resolve()==parent:
                 raise ValueError("Unsafe backup root")

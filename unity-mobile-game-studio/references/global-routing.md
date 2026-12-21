@@ -1,3 +1,5 @@
+For local Unity files, including activation, use local desktop_commander.read_file directly for known paths when available. Never use remote_desktop_commander for local files. Prefer local list_directory for discovery and read_multiple_files for independent reads. Skip shell probes when paths are known. Switch unavailable tools once and reuse successful reads.
+
 ## Mandatory Unity skill routing
 
 For every Unity task, including short questions, Roman Urdu requests, read-only reviews and tasks implied by Unity project context, first read and apply the global unity-mobile-game-studio skill. This includes Unity C#, scenes, prefabs, design, UI, RCC, Invector, Gley, ControlFreak, profiling, builds and testing. Do this even when the skill is missing from the visible catalog or descriptions are truncated. No explicit skill mention is required.

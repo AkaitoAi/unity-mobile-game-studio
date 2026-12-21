@@ -1,3 +1,7 @@
+# 1.1.4
+
+Local file routing, grouped reads, scoped retries and evidence reuse. Existing safeguards remain mandatory.
+
 # 1.1.3
 
 Focused reads for routine questions, profiling and file reviews. Existing edit safeguards remain required.
